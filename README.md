@@ -73,8 +73,8 @@ flowchart LR
 **Pré-requisitos:** Windows 10/11, [Python 3.9+](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"*) e Microsoft Edge ou Google Chrome.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/jarvis.git
-cd jarvis
+git clone https://github.com/Thais-Mainardes/Jarvis-IA.git
+cd Jarvis-IA
 copy perfil.exemplo.js perfil.js
 instalar.bat
 ```
