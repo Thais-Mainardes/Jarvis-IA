@@ -1,0 +1,49 @@
+name: 🐞 Bug
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! **Nunca cole chaves de API, senhas de app, links secretos de agenda ou dados pessoais aqui.**
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      placeholder: Ex.: ao dizer "minha agenda", o Jarvis responde que a antena está offline.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir o Jarvis pelo atalho
+        2. Clicar em ATIVAR SISTEMA
+        3. Dizer "..."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+  - type: dropdown
+    id: modo
+    attributes:
+      label: Como você abriu o Jarvis?
+      options:
+        - Atalho / Jarvis.exe (app)
+        - jarvis.html com dois cliques + antena no terminal
+        - jarvis.html com dois cliques, sem antena
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      placeholder: Windows 11, Edge 131, Python 3.12
+  - type: textarea
+    id: logs
+    attributes:
+      label: Erros do console (F12) ou do terminal da antena
+      render: text

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  antena:
+    name: Antena (Python ${{ matrix.python }} · ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: windows-latest, python: "3.12" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compilar os arquivos Python
+        run: python -m py_compile server.py jarvis_app.pyw instalar.py tests/test_server.py tests/rodar_testes.py
+      - name: Testes da antena
+        run: python -m unittest discover -s tests -v
+
+  interface:
+    name: Interface (JavaScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Checar a sintaxe de todos os scripts
+        run: for f in assets/js/*.js config/perfil.exemplo.js tests/js/*.js; do node --check "$f" || exit 1; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes do parser ICS (Chrome headless)
+        run: python tests/rodar_testes.py --so-js
+
+  privacidade:
+    name: Privacidade e segredos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nenhum perfil pessoal versionado
+        run: test ! -e config/perfil.js
+      - name: Nenhuma chave de API no código
+        run: "! git grep -nE 'sk-ant-[A-Za-z0-9_-]{16,}|BEGIN (RSA|OPENSSH) PRIVATE KEY'"

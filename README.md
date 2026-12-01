@@ -7,7 +7,10 @@
 HTML + CSS + JavaScript puro no front, Python (só biblioteca padrão) na antena local e um lançador `.exe` nativo.
 Zero frameworks, zero `npm install`, zero `pip install`.
 
-![Versão](https://img.shields.io/badge/versão-3.0.0-a855f7)
+[![CI](https://github.com/Thais-Mainardes/Jarvis-IA/actions/workflows/ci.yml/badge.svg)](https://github.com/Thais-Mainardes/Jarvis-IA/actions/workflows/ci.yml)
+![Versão](https://img.shields.io/badge/versão-3.1.0-a855f7)
+![Testes](https://img.shields.io/badge/testes-36-22c55e)
+![Dependências](https://img.shields.io/badge/dependências-0-22c55e)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0a0a0a)
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776ab)
 ![Licença](https://img.shields.io/badge/licença-MIT-22c55e)
@@ -47,6 +50,18 @@ Zero frameworks, zero `npm install`, zero `pip install`.
 
 Sem chave da API, o Jarvis continua útil: tarefas, agenda, e-mails, notícias, digest, Spotify, horas, data e clima funcionam localmente.
 
+## Galeria
+
+| Agenda | E-mails |
+|---|---|
+| ![Agenda](docs/agenda.png) | ![E-mails](docs/emails.png) |
+| **Notícias** | **Morning Digest** |
+| ![Notícias](docs/noticias.png) | ![Digest](docs/digest.png) |
+| **Second Brain** | **Configurações** |
+| ![Second Brain](docs/second-brain.png) | ![Configurações](docs/configuracoes.png) |
+
+<sub>Prints gerados no modo demonstração (`?demo`), com dados fictícios.</sub>
+
 ## Como funciona
 
 ```mermaid
@@ -75,7 +90,7 @@ flowchart LR
 ```bash
 git clone https://github.com/Thais-Mainardes/Jarvis-IA.git
 cd Jarvis-IA
-copy perfil.exemplo.js perfil.js
+copy config\perfil.exemplo.js config\perfil.js
 instalar.bat
 ```
 
@@ -87,8 +102,8 @@ Depois é só abrir o atalho, clicar em **► ATIVAR SISTEMA** e permitir o micr
 
 ## Configuração
 
-### 1. Perfil (`perfil.js`)
-Copie o `perfil.exemplo.js` para `perfil.js` e edite: nome do assistente, como ele te chama, personalidade, wake word, cidade, assuntos do radar e as **notas iniciais do Second Brain**. O `perfil.js` está no `.gitignore`.
+### 1. Perfil (`config/perfil.js`)
+Copie o `config/perfil.exemplo.js` para `config/perfil.js` e edite: nome do assistente, como ele te chama, personalidade, wake word, cidade, assuntos do radar e as **notas iniciais do Second Brain**. O `config/perfil.js` está no `.gitignore`.
 
 ### 2. Chave da API (opcional)
 Crie em [console.anthropic.com](https://console.anthropic.com) → *API Keys*, coloque créditos e **defina um limite de gastos**. Cole a chave no **⚙** do Jarvis. O motor **Econômico** (`claude-haiku-5-5`) é o mais barato para o dia a dia.
@@ -121,7 +136,7 @@ Diga **"Jarvis"** seguido do comando (ou clique na esfera e fale direto).
 
 ## Privacidade e segurança
 
-- **Seus dados ficam no seu PC.** Chave da API, links de agenda, senhas de app, tokens do Spotify, tarefas e notas ficam no `localStorage` do navegador. Os dados pessoais iniciais ficam no `perfil.js`, fora do Git.
+- **Seus dados ficam no seu PC.** Chave da API, links de agenda, senhas de app, tokens do Spotify, tarefas e notas ficam no `localStorage` do navegador. Os dados pessoais iniciais ficam no `config/perfil.js`, fora do Git.
 - **A antena só escuta em `127.0.0.1`.** Ela tem *allowlist* (`calendar.google.com`, `news.google.com`, `imap.gmail.com`, o resto recebe 403) e **nunca registra** senhas nem links secretos no terminal.
 - **E-mail somente leitura.** Usa `EXAMINE` e `BODY.PEEK`: nada é enviado, apagado nem marcado como lido.
 - **O que vai para a Anthropic:** suas mensagens, o Second Brain, a agenda de hoje e de amanhã, as tarefas e, na triagem, remetente, assunto e um trecho de cada e-mail novo. **Nunca** vão links de agenda nem senhas.
@@ -130,22 +145,66 @@ Diga **"Jarvis"** seguido do comando (ou clique na esfera e fale direto).
 ## Estrutura do projeto
 
 ```
-jarvis/
-├── jarvis.html            # interface completa (HUD, voz, módulos)
-├── perfil.exemplo.js      # perfil de exemplo, copie para perfil.js
-├── server.py              # antena local (proxy + IMAP), só stdlib
-├── jarvis_app.pyw         # sobe a antena e abre a janela do app
-├── instalar.py            # ícone + compila Jarvis.exe + atalhos
-├── instalar.bat           # atalho para o instalador
-├── antena.bat             # roda a antena num terminal
+Jarvis-IA/
+├── jarvis.html                # estrutura da página (só HTML)
+├── assets/
+│   ├── css/
+│   │   └── jarvis.css         # todo o visual: HUD, painéis, modais, responsivo
+│   ├── js/
+│   │   ├── perfil-loader.js   # carrega config/perfil.js por cima do exemplo
+│   │   ├── core.js            # configuração, estado, utilitários, boot e estados visuais
+│   │   ├── voice.js           # reconhecimento de fala (wake word) e síntese de voz
+│   │   ├── brain.js           # API do Claude, system prompt e memória viva
+│   │   ├── graph.js           # Second Brain: grafo SVG e editor de notas
+│   │   ├── controls.js        # microfone, comando por texto e chave da API
+│   │   ├── ics.js             # parser de agendas iCalendar (funções puras, testadas)
+│   │   ├── integracoes.js     # agenda, e-mails, notícias, clima e digest
+│   │   ├── sphere.js          # esfera de partículas (canvas)
+│   │   └── hud.js             # Jarvis Log, relógio, tarefas, Spotify, modo sem chave, voz
+│   └── img/
+│       └── jarvis.ico
+├── config/
+│   ├── perfil.exemplo.js      # perfil de exemplo (copie para perfil.js)
+│   └── perfil.js              # seu perfil pessoal (fora do Git)
+├── server.py                  # antena local (proxy + IMAP + arquivos), só stdlib
+├── jarvis_app.pyw             # sobe a antena e abre a janela do app
+├── instalar.py / instalar.bat # ícone + compila Jarvis.exe + atalhos
+├── antena.bat                 # roda a antena num terminal
 ├── launcher/
-│   └── JarvisLauncher.cs  # código do Jarvis.exe
+│   └── JarvisLauncher.cs      # código do Jarvis.exe
+├── tests/
+│   ├── rodar_testes.py        # roda todas as suítes com um comando
+│   ├── test_server.py         # testes da antena (unittest)
+│   └── js/                    # testes do parser ICS (navegador headless)
 ├── docs/
-│   └── screenshot.png
-├── jarvis.ico
-├── CHANGELOG.md
-└── LICENSE
+│   ├── ARQUITETURA.md         # como as peças se encaixam
+│   └── *.png                  # prints do modo demonstração
+├── .github/                   # CI, modelos de issue e de pull request
+├── CONTRIBUTING.md · SECURITY.md · CHANGELOG.md · LICENSE
 ```
+
+A explicação detalhada (ordem dos scripts, caminho de um comando, API da antena e onde cada dado fica) está em **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)**.
+
+### Arquitetura do front-end
+
+- **Scripts clássicos, não módulos ES.** O navegador bloqueia `import`/`export` em páginas abertas com dois cliques (`file://`), e o Jarvis precisa continuar abrindo assim. Os arquivos compartilham o escopo global e **a ordem de carregamento importa** (a mesma do `jarvis.html`).
+- **Extensão por envelope.** Cada camada embrulha a anterior sem reescrevê-la: `integracoes.js` envolve `handleCommand` e `buildSystem` do `brain.js`, e o `hud.js` envolve os dois de novo. Um comando passa por tarefas e Spotify, depois agenda, e-mails e notícias, e só então vai para o Claude.
+
+### Testes
+
+```bash
+python tests/rodar_testes.py
+```
+
+São 36 testes:
+- **Antena (12):** allowlist do proxy, bloqueio de `../` nos arquivos estáticos, CORS/preflight, mascaramento de credenciais nos logs e decodificação de e-mails.
+- **Parser ICS (24):** fusos (TZID, UTC, fuso desconhecido), dia inteiro, eventos de vários dias, `RRULE` diária/semanal/mensal/anual (`INTERVAL`, `COUNT`, `UNTIL`, `BYDAY`, `BYMONTHDAY`), `EXDATE`, `RECURRENCE-ID` e eventos cancelados ou malformados.
+
+O CI roda tudo a cada push (Ubuntu e Windows, Python 3.9 e 3.12), confere a sintaxe de todos os scripts e falha se encontrar chave de API ou perfil pessoal versionado.
+
+## Contribuindo
+
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Para problemas de segurança, siga o [SECURITY.md](SECURITY.md).
 
 Para gerar o print do README sem dados pessoais, abra `http://127.0.0.1:4242/?demo`. O modo demo usa só o perfil de exemplo.
 
@@ -168,7 +227,8 @@ Para gerar o print do README sem dados pessoais, abra `http://127.0.0.1:4242/?de
 - [ ] Suporte a Outlook/Microsoft 365
 - [ ] Lembretes com notificação do Windows
 - [ ] Temas de cor selecionáveis no ⚙
-- [ ] Testes automatizados do parser ICS e da antena
+- [x] Testes automatizados da antena e do parser ICS
+- [x] Integração contínua (GitHub Actions)
 
 ## Licença
 

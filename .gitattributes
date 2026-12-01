@@ -1,0 +1,11 @@
+# Finais de linha consistentes em qualquer sistema
+* text=auto eol=lf
+
+# Scripts do Windows precisam de CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários
+*.png binary
+*.ico binary
+*.exe binary

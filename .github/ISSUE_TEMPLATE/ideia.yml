@@ -1,0 +1,23 @@
+name: 💡 Ideia ou melhoria
+description: Sugira um recurso novo ou uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve?
+      placeholder: Ex.: eu queria que o Jarvis me lembrasse das tarefas na hora certa.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina a solução?
+      placeholder: Ex.: dizer "me lembra de X às 15h" e receber uma notificação do Windows.
+  - type: checkboxes
+    id: principios
+    attributes:
+      label: Princípios do projeto
+      options:
+        - label: A ideia funciona sem frameworks e sem `npm install`/`pip install`.
+        - label: A ideia não expõe dados pessoais.

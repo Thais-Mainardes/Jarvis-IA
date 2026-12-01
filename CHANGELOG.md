@@ -2,6 +2,25 @@
 
 Todas as mudanças relevantes do projeto. Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [3.1.0] — 2026-12
+
+### Alterado
+- **Código separado por linguagem e responsabilidade**: o `jarvis.html` (antes ~2.700 linhas) agora tem só a estrutura. O CSS foi para `assets/css/jarvis.css` e o JavaScript para 9 arquivos em `assets/js/` (núcleo, voz, cérebro, grafo, controles, integrações, esfera, HUD e carregador de perfil).
+- Perfil movido para `config/` e ícone para `assets/img/`.
+- A antena serve arquivos estáticos só de `jarvis.html`, `assets/` e `config/`, checando o caminho real (bloqueia `../`).
+
+- Parser de agendas extraído para `assets/js/ics.js` (funções puras, sem DOM).
+
+### Adicionado
+- **36 testes automatizados**: antena (`tests/test_server.py`, 12) e parser ICS (`tests/js/ics.spec.js`, 24), com um único comando: `python tests/rodar_testes.py`.
+- **CI no GitHub Actions**: testes em Ubuntu e Windows (Python 3.9 e 3.12), checagem de sintaxe de todos os scripts e verificação de privacidade (chaves de API e perfil pessoal).
+- **Documentação**: `docs/ARQUITETURA.md`, `CONTRIBUTING.md`, `SECURITY.md`, modelos de issue e de pull request.
+- **Modo demonstração ampliado**: `?demo&tab=…` e `?demo&open=…` com dados fictícios; galeria de prints no README.
+- `.editorconfig` e `.gitattributes` (finais de linha consistentes).
+
+### Corrigido
+- Acentuação corrompida no `perfil.exemplo.js` (afetava nomes e o clima no modo demo).
+
 ## [3.0.0] — 2026-12
 
 ### Adicionado

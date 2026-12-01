@@ -12,8 +12,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Jarvis")]
 [assembly: AssemblyDescription("Jarvis - assistente pessoal de voz")]
 [assembly: AssemblyProduct("Jarvis")]
-[assembly: AssemblyVersion("3.0.0.0")]
-[assembly: AssemblyFileVersion("3.0.0.0")]
+[assembly: AssemblyVersion("3.1.0.0")]
+[assembly: AssemblyFileVersion("3.1.0.0")]
 
 static class Program
 {

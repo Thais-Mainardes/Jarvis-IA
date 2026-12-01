@@ -13,7 +13,7 @@ import sys
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ICO = os.path.join(HERE, "jarvis.ico")
+ICO = os.path.join(HERE, "assets", "img", "jarvis.ico")
 APP = os.path.join(HERE, "jarvis_app.pyw")
 
 

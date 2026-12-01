@@ -1,7 +1,7 @@
 /*
- * PERFIL DE EXEMPLO — copie para "perfil.js" e personalize com os seus dados.
+ * PERFIL DE EXEMPLO — copie para "config/perfil.js" e personalize com os seus dados.
  *
- *   copy perfil.exemplo.js perfil.js        (Windows)
+ *   copy config\perfil.exemplo.js config\perfil.js        (Windows)
  *
  * O perfil.js fica fora do Git (.gitignore), então seus dados pessoais nunca vão para o GitHub.
  * Sem perfil.js, o Jarvis usa este exemplo.

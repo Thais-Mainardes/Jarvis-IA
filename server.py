@@ -38,15 +38,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 PROXY_ALLOW = {"calendar.google.com", "news.google.com"}
 IMAP_ALLOW = {"imap.gmail.com"}
-STATIC = {
-    "/": ("jarvis.html", "text/html; charset=utf-8"),
-    "/jarvis.html": ("jarvis.html", "text/html; charset=utf-8"),
-    "/spotify/callback": ("jarvis.html", "text/html; charset=utf-8"),  # retorno do login do Spotify (PKCE)
-    "/perfil.exemplo.js": ("perfil.exemplo.js", "application/javascript; charset=utf-8"),
-    "/perfil.js": ("perfil.js", "application/javascript; charset=utf-8"),
-    "/jarvis.ico": ("jarvis.ico", "image/x-icon"),
-    "/favicon.ico": ("jarvis.ico", "image/x-icon"),
+# arquivos estáticos: só o jarvis.html e o que estiver em assets/ e config/
+STATIC_ALIASES = {
+    "/": "jarvis.html",
+    "/spotify/callback": "jarvis.html",   # retorno do login do Spotify (PKCE)
+    "/favicon.ico": "assets/img/jarvis.ico",
 }
+STATIC_FILES = {"jarvis.html"}
+STATIC_DIRS = ("assets/", "config/")
+STATIC_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".ico": "image/x-icon",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+}
+PROFILE_PATH = "config/perfil.js"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36")
 MAX_PROXY_BYTES = 8 * 1024 * 1024
@@ -99,6 +108,22 @@ def mask_email(addr):
 
 class Forbidden(Exception):
     pass
+
+
+def resolve_static(path):
+    """Converte o caminho da URL num arquivo permitido. Devolve (rel, caminho_absoluto, content_type) ou None."""
+    rel = STATIC_ALIASES.get(path) or urllib.parse.unquote(path).lstrip("/")
+    rel = rel.replace("\\", "/")
+    ctype = STATIC_TYPES.get(os.path.splitext(rel)[1].lower())
+    if not ctype:
+        return None
+    root = os.path.realpath(HERE)
+    full = os.path.realpath(os.path.join(root, rel))
+    # o caminho REAL (depois de resolver ../) precisa ser um arquivo permitido ou ficar dentro de assets/ ou config/
+    allowed = {os.path.realpath(os.path.join(root, f)) for f in STATIC_FILES}
+    if full not in allowed and not any(full.startswith(os.path.realpath(os.path.join(root, d)) + os.sep) for d in STATIC_DIRS):
+        return None
+    return os.path.relpath(full, root).replace("\\", "/"), full, ctype
 
 
 # ───────────────────────── proxy (agenda / notícias) ─────────────────────────
@@ -296,14 +321,14 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 log(f"[proxy] {mask_url(url)} falhou: {type(e).__name__}")
                 return self._json(502, {"erro": "Não consegui buscar a fonte (" + type(e).__name__ + ")."})
-        if path in STATIC:
-            fname, ctype = STATIC[path]
-            fpath = os.path.join(HERE, fname)
-            if os.path.isfile(fpath):
-                with open(fpath, "rb") as f:
+        found = resolve_static(path)
+        if found:
+            rel, full, ctype = found
+            if os.path.isfile(full):
+                with open(full, "rb") as f:
                     return self._send(200, f.read(), ctype)
-            if path == "/perfil.js":  # sem perfil pessoal → o exemplo continua valendo
-                return self._send(200, b"/* sem perfil.js: usando perfil.exemplo.js */", ctype)
+            if rel == PROFILE_PATH:  # sem perfil pessoal → o exemplo continua valendo
+                return self._send(200, b"/* sem config/perfil.js: usando o perfil de exemplo */", ctype)
         return self._json(404, {"erro": "rota não encontrada"})
 
     do_HEAD = do_GET
