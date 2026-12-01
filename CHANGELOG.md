@@ -13,7 +13,7 @@ Todas as mudanças relevantes do projeto. Formato inspirado em [Keep a Changelog
 
 ### Adicionado
 - **36 testes automatizados**: antena (`tests/test_server.py`, 12) e parser ICS (`tests/js/ics.spec.js`, 24), com um único comando: `python tests/rodar_testes.py`.
-- **CI no GitHub Actions**: testes em Ubuntu e Windows (Python 3.9 e 3.12), checagem de sintaxe de todos os scripts e verificação de privacidade (chaves de API e perfil pessoal).
+- **CI no GitHub Actions**: testes em Ubuntu e Windows (Python 3.10 e 3.12), checagem de sintaxe de todos os scripts e verificação de privacidade (chaves de API e perfil pessoal).
 - **Documentação**: `docs/ARQUITETURA.md`, `CONTRIBUTING.md`, `SECURITY.md`, modelos de issue e de pull request.
 - **Modo demonstração ampliado**: `?demo&tab=…` e `?demo&open=…` com dados fictícios; galeria de prints no README.
 - `.editorconfig` e `.gitattributes` (finais de linha consistentes).

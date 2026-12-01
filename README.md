@@ -12,7 +12,7 @@ Zero frameworks, zero `npm install`, zero `pip install`.
 ![Testes](https://img.shields.io/badge/testes-36-22c55e)
 ![Dependências](https://img.shields.io/badge/dependências-0-22c55e)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0a0a0a)
-![Python](https://img.shields.io/badge/python-3.9%2B-3776ab)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![Licença](https://img.shields.io/badge/licença-MIT-22c55e)
 
 ![Jarvis em modo demonstração](docs/screenshot.png)
@@ -85,7 +85,7 @@ flowchart LR
 
 ## Instalação
 
-**Pré-requisitos:** Windows 10/11, [Python 3.9+](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"*) e Microsoft Edge ou Google Chrome.
+**Pré-requisitos:** Windows 10/11, [Python 3.10+](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"*) e Microsoft Edge ou Google Chrome.
 
 ```bash
 git clone https://github.com/Thais-Mainardes/Jarvis-IA.git
@@ -200,7 +200,7 @@ São 36 testes:
 - **Antena (12):** allowlist do proxy, bloqueio de `../` nos arquivos estáticos, CORS/preflight, mascaramento de credenciais nos logs e decodificação de e-mails.
 - **Parser ICS (24):** fusos (TZID, UTC, fuso desconhecido), dia inteiro, eventos de vários dias, `RRULE` diária/semanal/mensal/anual (`INTERVAL`, `COUNT`, `UNTIL`, `BYDAY`, `BYMONTHDAY`), `EXDATE`, `RECURRENCE-ID` e eventos cancelados ou malformados.
 
-O CI roda tudo a cada push (Ubuntu e Windows, Python 3.9 e 3.12), confere a sintaxe de todos os scripts e falha se encontrar chave de API ou perfil pessoal versionado.
+O CI roda tudo a cada push (Ubuntu e Windows, Python 3.10 e 3.12), confere a sintaxe de todos os scripts e falha se encontrar chave de API ou perfil pessoal versionado.
 
 ## Contribuindo
 
